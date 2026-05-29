@@ -2,10 +2,10 @@ const jwt = require('jsonwebtoken');
 const Customer = require('../models/customer')
 
 
-const protect = (req, res, next) => {
+const protect = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
-        if (!authHeader || !authHeader.startswith('Bearer')) {
+        if (!authHeader || !authHeader.startsWith('Bearer')) {
             return res.status(401).json({ message: 'No token provided, access denied' })
         }
 
@@ -19,6 +19,7 @@ const protect = (req, res, next) => {
         };
 
         req.customer = customer;
+        next();
 
     } catch (error) {
         res.status(401).json({ message: 'Invalid or expired token' })
@@ -26,4 +27,4 @@ const protect = (req, res, next) => {
 }
 
 
-modlue.exports = protect;
+module.exports = protect;

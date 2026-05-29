@@ -1,4 +1,4 @@
-const Customer = require('../models/Customer')
+const Customer = require('../models/customer')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 
@@ -31,7 +31,7 @@ const register = async (req, res) => {
             dob
         })
         res.status(201).json({
-        message: 'Registration successful. Please complete KYC verification.',
+        message: 'Registration successful. Please complete Onboarding.',
         customerId: customer._id
     })
     } catch (error) {

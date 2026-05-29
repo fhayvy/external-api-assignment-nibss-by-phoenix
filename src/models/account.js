@@ -15,13 +15,17 @@ const accountSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-  bankName: {
+  accountName: {
     type: String,
     required: true
   },
   balance: {
     type: Number,
     default: 15000
+  },
+  bankName: {
+    type: String,
+    required: true
   }
 }, { timestamps: true })
 

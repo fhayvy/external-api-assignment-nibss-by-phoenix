@@ -3,6 +3,8 @@ const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const onboardingRoutes = require('./routes/onboardingRoutes');
+const bankingRoutes = require('./routes/bankingRoutes');
+
 
 dotenv.config();
 
@@ -20,6 +22,9 @@ app.get('/', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/onboarding', onboardingRoutes);
+app.use('/api/banking', bankingRoutes);
+
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`)
 })
